@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek V4 Flash 本机推理</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;--page:#eef3f5;--surface:#fff;--ink:#183036;--sub:#4e656b;--line:#c4d4d8;--accent:#09685e;--accent-ink:#fff;--warn:#a23c2a}
+@media(prefers-color-scheme:dark){:root{--page:#111d21;--surface:#1b2a2f;--ink:#e4f1f3;--sub:#b4c9cf;--line:#3d555c;--accent:#83dfcf;--accent-ink:#162725;--warn:#ffa18d}}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);margin:0;padding:clamp(16px,4vw,54px)}
+main{max-width:1140px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:clamp(23px,4vw,37px);line-height:1.14;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+.layout{display:grid;grid-template-columns:minmax(0,395px) minmax(0,1fr);gap:15px}
+.controls,.chat,header aside{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.wide{grid-column:1/-1}
+label{display:grid;gap:3px;color:var(--sub);font-size:13px;min-width:0}
+.checks{display:flex;gap:12px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:5px}
+.checks input{accent-color:var(--accent)}
+input,select,textarea,button{font:inherit;border-radius:6px}
+input,select,textarea{min-width:0;border:1px solid var(--line);color:var(--ink);background:var(--surface);padding:7px 8px}
+button{border:1px solid var(--line);padding:7px 11px;background:var(--surface);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+aside,.caption,.meta{color:var(--sub);font-size:13px}
+#status,#error,#endpoints{overflow-wrap:anywhere}
+#status{color:var(--accent);font-weight:650;margin:0 0 3px}
+#error,#warning{color:var(--warn);margin:0 0 6px;white-space:pre-wrap}
+#warning:empty{display:none}
+#metrics{margin:5px 0}
+#trace{font-size:12px;white-space:pre-wrap;margin:8px 0 0}
+#conversation{min-height:310px;max-height:56vh;overflow-y:auto;display:grid;align-content:start;gap:10px;margin-bottom:12px}
+#conversation article{padding:10px 12px;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#conversation .you{margin-left:10%;background:var(--page)}
+textarea{display:block;width:100%;min-height:86px;resize:vertical}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:13px}}
+</style>
+<main>
+<header><h1>DeepSeek V4 Flash</h1><aside>MoET 2-bit 专家 · FP4 修正</aside></header>
+<div class="layout">
+<div class="controls">
+<section class="panel" aria-labelledby="load-heading">
+<h2 id="load-heading">加载设置</h2>
+<form id="load">
+<div class="grid">
+<input name="profile" type="hidden" value="full-ssd">
+<div class="wide caption">读取已选权重和本机 SSD 派生缓存</div>
+<label>API 端口<input name="port" type="number" min="1024" max="65535" required></label>
+<label>上下文（-1 自动）<input name="context" type="number" min="-1" max="1048576" required></label>
+<label>模型显存预算 %<input name="gpu_fraction" type="number" min="88" max="95" step=".1" required></label>
+<label>整机显存目标上限 %<input id="gpu-total" type="number" step=".1" max="100" disabled></label>
+<div class="wide caption" id="gpu-budget" aria-live="polite">正在读取专用显存</div>
+<label>KV 预算 MiB<input name="kv_mib" type="number" min="256" max="6144" required></label>
+<label class="wide">KV 量化<select name="kv_dtype">
+<option value="fp8">FP8（默认）</option>
+<option value="fp8_ds_mla">FP8 DeepSeek MLA（显式指定）</option>
+<option disabled>BF16 / 4-bit（本机引擎不支持）</option>
+</select><span class="caption">两个 FP8 选项使用同一缓存格式。</span></label>
+<label>预填充批次<input name="batch_tokens" type="number" min="256" max="2048" step="256" required></label>
+<label>MTP 深度<select name="mtp"><option value="2">2</option><option value="1">1</option><option value="0">关闭</option></select></label>
+<div class="wide checks">
+<label><input type="checkbox" name="auto_tune"> 自动调优上下文</label>
+<label><input type="checkbox" name="expert_monitor"> 启用专家监控</label>
+</div>
+</div>
+<div class="actions"><button type="button" id="stable">常用配置</button><button type="button" id="long">20 万稳定档</button><button type="button" id="million">100 万实验档</button><button class="primary" id="apply" type="submit">启动 / 应用并重载</button><button type="button" id="stop">停止服务</button></div>
+</form>
+</section>
+<section class="panel" aria-labelledby="sampling-heading">
+<h2 id="sampling-heading">采样参数</h2>
+<form id="sampling">
+<div class="grid">
+<label>温度<input name="temperature" type="number" min="0" max="2" step=".01" required></label>
+<label>Top-P<input name="top_p" type="number" min=".01" max="1" step=".01" required></label>
+<label>Top-K（-1 关闭）<input name="top_k" type="number" min="-1" required></label>
+<label>Min-P（MTP 开启时用 0）<input name="min_p" type="number" min="0" max="1" step=".01" required></label>
+<label>重复惩罚<input name="repetition_penalty" type="number" min=".01" max="2" step=".01" required></label>
+<label>输出上限（留空随窗口）<input name="output_limit" type="number" min="1" max="1048576"></label>
+<label class="wide">Seed（留空随机）<input name="seed" type="text" pattern="-?[0-9]+" inputmode="numeric"></label>
+</div>
+<div class="actions"><button class="primary" type="submit">保存采样默认值</button><span class="caption" id="saved" aria-live="polite"></span></div>
+<p class="caption">输出上限留空时，思考和正文可共同使用本次请求剩余的上下文。请求显式指定的上限优先。</p>
+</form>
+</section>
+</div>
+<div class="chat">
+<section class="panel">
+<h2>服务状态</h2><p id="status" aria-live="polite">连接面板</p><p id="error" role="alert"></p><p id="warning" role="status"></p>
+<div class="meta" id="endpoints"></div><div class="meta" id="metrics"></div><div id="trace"></div>
+<div class="actions"><button id="copy-api" type="button" disabled>复制 API 地址</button><button id="quit" type="button">退出启动器</button></div>
+</section>
+<section class="panel">
+<h2>对话</h2>
+<div id="conversation" role="log" aria-label="对话记录"></div>
+<form id="chat"><label>思考强度<select id="chat-model">
+<option value="deepseek-v4-flash-preview">默认</option>
+<option value="deepseek-v4-flash-preview-none">关闭思考</option>
+<option value="deepseek-v4-flash-preview-low">低 · 简单任务</option>
+<option value="deepseek-v4-flash-preview-high">高 · 日常推理</option>
+<option value="deepseek-v4-flash-preview-max">最高 · 复杂问题</option>
+</select></label>
+<label>消息<textarea id="prompt" required placeholder="输入消息"></textarea></label>
+<div class="actions"><button class="primary" type="submit" id="send" disabled>发送</button><button type="button" id="abort" disabled>停止生成</button><button type="button" id="clear">清空对话</button></div></form>
+</section>
+</div>
+</div>
+<section class="panel" style="margin-top:20px" aria-labelledby="experts-heading">
+<h2 id="experts-heading">专家马赛克</h2>
+<p class="caption">43 层 × 256 个路由专家，共 11,008 格。每层另有一个共享专家。</p>
+<p id="expert-status" aria-live="polite">监控未启用</p>
+<div class="actions"><label>显示范围<select id="expert-layer"><option value="-1">全部层</option></select></label>
+<label>近期 token 编号<input id="expert-token" type="number" min="1" step="1"></label>
+<button id="expert-inspect" type="button">查看 token</button></div>
+<p class="caption">青色为 W2，橙色为 FP4 驻留，灰色表示驻留未知。颜色越亮，累计路由越多。白边为刚命中的格。</p>
+<canvas id="expert-grid" width="1024" height="258" style="width:100%;height:auto;background:#233444;cursor:crosshair;image-rendering:pixelated" aria-label="按层和专家编号排列的专家格图"></canvas>
+<p id="expert-cell" class="caption" aria-live="polite">点击格子查看明细。</p>
+<p id="expert-detail" class="caption" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const storageKey = 'moet-control-token';
+if (location.hash.length > 1) {
+  sessionStorage.setItem(storageKey, location.hash.slice(1));
+  history.replaceState(null, '', location.pathname);
+}
+const headers = {'Authorization': 'Bearer ' + (sessionStorage.getItem(storageKey) || ''), 'Content-Type': 'application/json'};
+const states = {stopped:'已停止',loading:'正在加载',reloading:'正在重载',probing:'正在试探上下文',stopping:'正在停止',ready:'可推理',failed:'失败'};
+const historyMessages = [];
+let state, ready = false, loaded = false, stopping = false, upcoming = null;
+const commands = async (url, method='GET', data) => {
+  const response = await fetch('/control/' + url, {method,headers,body:data===undefined?undefined:JSON.stringify(data)});
+  if (!response.ok) {
+    const problem = await response.json().catch(() => ({}));
+    const detail = problem.detail ?? problem.error?.message;
+    throw new Error(typeof detail === 'string' ? detail : detail ? JSON.stringify(detail) : 'HTTP ' + response.status);
+  }
+  return response;
+};
+const show = error => {$('error').textContent=error.message;};
+const fill = (form, values) => {
+  for (const [name, v] of Object.entries(values)) {
+    const input = form.elements[name];
+    if (input.type === 'checkbox') input.checked = v;
+    else input.value = name==='gpu_fraction' ? (v*100).toFixed(1) : v??'';
+  }
+};
+const formData = form => {
+  const pairs = [...new FormData(form)].filter(([name])=>form.elements[name].type!=='checkbox').map(([name,value]) => [
+    name, ['profile','kv_dtype'].includes(name) ? value : name === 'seed' ? value || null : name === 'output_limit' && value === '' ? null : name === 'gpu_fraction' ? Number(value)/100 : Number(value)
+  ]);
+  for (const item of form.querySelectorAll('input[type=checkbox]')) pairs.push([item.name,item.checked]);
+  return Object.fromEntries(pairs);
+};
+const modelBudget = $('load').elements.gpu_fraction;
+const totalBudget = $('gpu-total');
+function budget(fromTotal=false) {
+  const live=state?.live;
+  const total=live?.gpu?.total_mib;
+  const other=live?.other_mib;
+  if (!total || other==null) {
+    totalBudget.disabled=true; totalBudget.value='';
+    $('gpu-budget').textContent='暂无新鲜的整机或本进程专用显存数据。';
+    return;
+  }
+  totalBudget.disabled=false;
+  const share=100*other/total;
+  if (fromTotal && totalBudget.value!=='') {
+    modelBudget.value=(Number(totalBudget.value)-share).toFixed(1);
+  } else if (document.activeElement!==totalBudget) {
+    totalBudget.value=modelBudget.value===''?'':(Number(modelBudget.value)+share).toFixed(1);
+  }
+  const model=Number(modelBudget.value)*total/100, rest=total-other-model;
+  $('gpu-budget').textContent='其他用途 '+(other/1024).toFixed(2)+' GiB · 模型预算 '+(model/1024).toFixed(2)+
+    ' GiB · 预计系统余量 '+(rest/1024).toFixed(2)+' GiB';
+}
+modelBudget.oninput=()=>budget();
+totalBudget.oninput=()=>budget(true);
+totalBudget.onblur=()=>budget();
+async function update() {
+  if (stopping) return;
+  try {
+    state = await (await commands('status')).json();
+    if (!loaded) {fill($('load'),state.load);fill($('sampling'),state.sampling);loaded=true;}
+    $('status').textContent = states[state.state] ?? state.state;
+    if (state.error) $('error').textContent = state.error;
+    $('warning').textContent = state.warning ?? '';
+    ready = state.state === 'ready';
+    $('send').disabled = !ready || !!upcoming;
+    $('apply').disabled = ['loading','reloading','probing','stopping'].includes(state.state);
+    $('stop').disabled = state.state === 'stopped';
+    $('copy-api').disabled = !state.api;
+    $('endpoints').textContent = [state.api, state.window ? '引擎窗口 ' + state.window.toLocaleString() + ' token' : '',
+      state.verified_window ? '本次验证 '+state.verified_window.toLocaleString()+' token' : '',
+      state.tuning?.message || ''].filter(Boolean).join(' · ');
+    budget();
+    const gpu = state.live?.gpu;
+    $('metrics').textContent = gpu ? '全机 NVIDIA 显存 ' + (gpu.used_mib/1024).toFixed(1) + ' / 94.5 GB · 全机内存 ' +
+      (state.live.ram_used/2**30).toFixed(1) + ' / 63.4 GB · GPU ' + gpu.temp_c + '°C' : '';
+    $('trace').textContent=state.progress || '';
+  } catch (error) { show(error); }
+}
+$('stable').onclick = () => {fill($('load'), {context:-1,gpu_fraction:.935,kv_mib:640,batch_tokens:512,mtp:state?.mtp_available===false?0:2});budget();};
+$('long').onclick = () => {fill($('load'), {context:208192,gpu_fraction:.905,kv_mib:1056,kv_dtype:'fp8',batch_tokens:512,mtp:state?.mtp_available===false?0:2,auto_tune:false,expert_monitor:true});budget();};
+$('million').onclick = () => {fill($('load'), {context:1048576,gpu_fraction:.905,kv_mib:4416,kv_dtype:'fp8',batch_tokens:512,mtp:0,auto_tune:false,expert_monitor:false});budget();};
+$('load').onsubmit = async event => {
+  event.preventDefault();$('error').textContent='';
+  try { await commands('load','PUT',formData(event.currentTarget)); await update(); } catch(error) {show(error);}
+};
+$('stop').onclick = async () => {
+  $('error').textContent='';
+  try {await commands('stop','POST');await update();} catch(error) {show(error);}
+};
+$('sampling').onsubmit = async event => {
+  event.preventDefault();
+  try {await commands('sampling','PUT',formData(event.currentTarget));$('saved').textContent='已生效';$('error').textContent='';} catch(error) {show(error);}
+};
+$('copy-api').onclick = async () => {try {await navigator.clipboard.writeText(state.api);} catch(error) {show(error);}};
+$('quit').onclick = async () => {try {await commands('quit','POST');stopping=true;$('status').textContent='启动器已退出';$('send').disabled=true;} catch(error) {show(error);}};
+function bubble(text, style) {
+  const node=document.createElement('article');node.className=style;node.textContent=text;
+  $('conversation').append(node);$('conversation').scrollTop=$('conversation').scrollHeight;
+  return node;
+}
+$('abort').onclick = () => upcoming?.abort();
+$('clear').onclick = () => {if (!upcoming){historyMessages.length=0;$('conversation').replaceChildren();}};
+$('chat').onsubmit = async event => {
+  event.preventDefault();
+  const text=$('prompt').value.trim();
+  if (!text || !ready || upcoming) return;
+  $('prompt').value='';$('error').textContent='';
+  bubble(text,'you');
+  const reply=bubble('','assistant');
+  const message={role:'user',content:text};
+  upcoming=new AbortController();
+  $('abort').disabled=false;$('send').disabled=true;
+  let answer='', thinking='', pending='', finishReason=null, completionTokens=null;
+  try {
+    const response=await fetch('/control/chat',{method:'POST',headers,signal:upcoming.signal,
+      body:JSON.stringify({model:$('chat-model').value,messages:[...historyMessages,message],stream:true})});
+    if (!response.ok) throw new Error('推理失败 HTTP '+response.status+' '+(await response.text()).slice(0,300));
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+    while(true){
+      const next=await reader.read();if(next.done) break;
+      pending+=next.value;
+      const lines=pending.split('\n');pending=lines.pop();
+      for(const line of lines){
+        if(!line.startsWith('data:'))continue;
+        const data=line.slice(5).trim();
+        if(data==='[DONE]')continue;
+        const item=JSON.parse(data);
+        if(item.error)throw new Error(item.error.message || '推理失败');
+        const choice=item.choices?.[0];
+        finishReason=choice?.finish_reason??finishReason;
+        completionTokens=item.usage?.completion_tokens??completionTokens;
+        const delta=choice?.delta;
+        if(!delta)continue;
+        answer+=delta.content??'';
+        thinking+=delta.reasoning_content??delta.reasoning??'';
+        reply.textContent=answer || thinking;
+        $('conversation').scrollTop=$('conversation').scrollHeight;
+      }
+    }
+    historyMessages.push(message,{role:'assistant',content:answer || thinking});
+    if(finishReason==='length')bubble(completionTokens==null?'已达到输出上限。':
+      '已达到输出上限，共 '+completionTokens.toLocaleString()+' 个 token，包含思考和正文。','assistant');
+  } catch(error) {
+    if(error.name!=='AbortError')show(error);
+    if(!reply.textContent)reply.textContent=error.name==='AbortError'?'已停止生成':'生成失败';
+    $('prompt').value=text;
+  } finally {upcoming=null;$('abort').disabled=true;$('send').disabled=!ready;}
+};
+const atlas = $('expert-grid');
+const layerChoice = $('expert-layer');
+for (let layer=0;layer<43;layer++) layerChoice.add(new Option('第 '+(layer+1)+' 层',String(layer)));
+let expertData={}, displayedSequence=0, highlightUntil=0, cell=null, refreshingExperts=false;
+const percent = (part,total) => total ? (100*part/total).toFixed(1)+'%' : '待采样';
+function drawExperts() {
+  const layer=Number(layerChoice.value), zoom=layer>=0;
+  atlas.height=zoom ? 416 : 258;
+  const context=atlas.getContext('2d');
+  const summary=expertData.summary, resident=expertData.residency?.fp4_by_layer;
+  const flashed=performance.now()<highlightUntil ? new Set(summary?.hot) : new Set();
+  const start=zoom?layer*256:0, end=zoom?start+256:43*256;
+  const columns=zoom?16:256, w=atlas.width/columns, h=zoom?26:6;
+  for(let id=start;id<end;id++){
+    const row=Math.floor(id/256), expert=id%256, position=id-start;
+    const fp4=resident?.[row]?.includes(expert);
+    const count=summary?.counts.reduce((sum,series)=>sum+series[id],0) ?? 0;
+    const brightness=26+Math.min(43,Math.log2(count+1)*4);
+    context.fillStyle=resident==null?`hsl(204 11% ${brightness}%)`:`hsl(${fp4?31:172} ${fp4?92:54}% ${brightness}%)`;
+    const x=(position%columns)*w, y=Math.floor(position/columns)*h;
+    context.fillRect(x,y,w-1,h-1);
+    if(flashed.has(id) || cell===id){
+      context.strokeStyle=cell===id?'#fff79a':'white';
+      context.strokeRect(x+.5,y+.5,w-2,h-2);
+    }
+    if(zoom){context.fillStyle='white';context.font='12px sans-serif';context.fillText(expert,x+5,y+16);}
+  }
+  if(cell!==null){
+    const nums=summary?.counts.map(series=>series[cell]) ?? [0,0,0];
+    const where=resident==null?'未知':resident?.[Math.floor(cell/256)]?.includes(cell%256)?'FP4':'W2';
+    $('expert-cell').textContent=`第 ${Math.floor(cell/256)+1} 层，专家 ${cell%256} · 当前 ${where} · W2 ${nums[0]} 次 · FP4 ${nums[1]} 次 · 精度缺失 ${nums[2]} 次${flashed.has(cell)?' · 刚命中':''}`;
+  }
+}
+atlas.onclick = event => {
+  const bounds=atlas.getBoundingClientRect(), layer=Number(layerChoice.value), zoom=layer>=0;
+  const columns=zoom?16:256, rows=zoom?16:43;
+  const col=Math.min(columns-1,Math.floor((event.clientX-bounds.left)*columns/bounds.width));
+  const row=Math.min(rows-1,Math.floor((event.clientY-bounds.top)*rows/bounds.height));
+  cell=(zoom?layer*256:0)+row*columns+col;
+  drawExperts();
+};
+layerChoice.onchange=()=>{cell=null;drawExperts();};
+$('expert-inspect').onclick=async()=>{
+  const input=$('expert-token');
+  if(!input.value || !input.checkValidity()) return;
+  const layer=Math.max(0,Number(layerChoice.value));
+  try{
+    const info=await (await commands('experts/recent/'+input.value+'?layer='+layer)).json();
+    $('expert-detail').textContent=`Token ${info.number} · ${info.prompt?'输入':'输出'} · 第 ${layer+1} 层 · `+
+      (info.choices.map(x=>`专家 ${x.expert} ${x.precision??'精度缺失'}`).join('，')||'该层暂无记录');
+  }catch(error){$('expert-detail').textContent=error.message;}
+};
+async function updateExperts(){
+  if(stopping || refreshingExperts) return;
+  refreshingExperts=true;
+  try{
+    if(!state || !state.load.expert_monitor || ['stopped','failed'].includes(state.state)){
+      if(expertData.enabled){
+        expertData={}; displayedSequence=0; highlightUntil=0;
+        $('expert-status').textContent='监控未启用';
+        $('expert-inspect').disabled=true;
+        drawExperts();
+      }
+      return;
+    }
+    expertData=await (await commands('experts')).json();
+    const data=expertData.summary;
+    if(data){
+      if(data.sequence!==displayedSequence){displayedSequence=data.sequence;highlightUntil=performance.now()+800;}
+      const [w2,fp4]=data.counts.map(values=>values.reduce((a,b)=>a+b,0));
+      const [short4,short2,shortTokens]=data.short;
+      $('expert-status').textContent=`FP4 命中 · 近期 ${percent(short4,short4+short2)} · 累计 ${percent(fp4,fp4+w2)} · 精度覆盖 ${percent(fp4+w2,data.tokens*258)} · 已路由 token ${data.tokens.toLocaleString()}（输入 ${data.prompt.toLocaleString()}）· 已生成 ${data.emitted.toLocaleString()} · 近期窗口 ${shortTokens} token`;
+      const input=$('expert-token'); input.min=data.recent_first;input.max=data.recent_last;
+      input.placeholder=data.recent_last;
+    }else{
+      displayedSequence=0;highlightUntil=0;
+      $('expert-status').textContent=expertData.enabled?'等待有效路由数据':'监控未启用';
+    }
+    $('expert-inspect').disabled=!data;
+    drawExperts();
+  }catch(error){$('expert-status').textContent=error.message;}
+  finally{refreshingExperts=false;}
+}
+$('expert-inspect').disabled=true;
+drawExperts();update();setInterval(update,3000);setInterval(updateExperts,250);
+</script>
+</html>

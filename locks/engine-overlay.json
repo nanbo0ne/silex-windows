@@ -1,0 +1,427 @@
+[
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/compilation/breakable_cudagraph.py",
+    "before": "722683b44b4461ffd9a6498741da18945cbaac231c3bb01f0b0443dafe9e053e",
+    "after": "c5e5866dbb8ff8206909bfd1994c0b85edf76412733aa8ef75968701c48a142e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/compilation/cuda_graph.py",
+    "before": "cbc474f9098386d2eef2e3ff61364c611fbc1338d9c259ad5a24439aa7f06412",
+    "after": "7587e4cefa32d8f664f83e60a14399e9777762c66baa2d7a129f2d9728828760"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/config/model.py",
+    "before": "df309f43321df115433a6b10821148a5c39dd4134ae9bc39e839d210ccf8265a",
+    "after": "012b088604fe8505ea514e3a84e636c22e661b17de80bcdaa7741de8f8b96145"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/config/speculative.py",
+    "before": "d064978a31c161d0dbdc2d20a6c0e1ceb07a6a9d4d3e6638f9cf91c5d70d30ed",
+    "after": "90b8987ff8164eac82943bf7eb1c5340a29674110154a70b9f76e755d3e6d386"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/config/vllm.py",
+    "before": "ee7927e072dd57c7eabf51c74a2a85e711fbe8e93ddb9311e482bfad7c3a6262",
+    "after": "202c5a4c6aec308c3f4c97e4c00202d18ce8e2f6ee433b84afec1710018d3ca2"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/envs.py",
+    "before": "c1e1200c80e8cbb4514a958ce4ea241d19dd819c0aed0cbe43d7e05e7775f5f4",
+    "after": "aba0644e343b81e12329a540bf17a163e2a21db98bcbe97fd7166912a58f9376"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/attention/mla_attention.py",
+    "before": "82d4157a6b82b72b51e19f1857b8424246a63a0a392e1639d2e74198587152b8",
+    "after": "fde01f4b5c4ef051a12376b6e474c2e094e903f4a489f7eff9d503f2bd836d48"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/fused_moe/routed_experts.py",
+    "before": "f041677984a2cbb59afa9832f49e09b2f13c53a1dfb56e85a98452ecb7b8f9b8",
+    "after": "81c5edbbe3990ff773e207792ca7e0c53fee545764d2ab2147fefbc6596f8cf3"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/fused_moe/routed_experts_capturer.py",
+    "before": "a75c29de4425efcb97d0e215b988fec38cd16ee87e69c0c16d985e848c32021d",
+    "after": "62d7c1c7fb2fb97b84496a1fcea4443bd31dd09f29bc86067b1919a76c3434fb"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py",
+    "before": "654f39c6037468ba695e9279baddf6d1986f55c2e37fc8e4ea2edd9c225c6dd8",
+    "after": "120e8fa0bb2e7ccc9912b9a74269754a1f85d5d81de85a975f47f054fe18b97c"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/fp8.py",
+    "before": "5921e8b8284425102c8079414c25971e859fb43a1edd40c80bea922da15adeb8",
+    "after": "1a728421f555567804fc48589c984d47b94d757ecb823c2110e536f480553e28"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/modelopt.py",
+    "before": "1f4772d5ca64cb9362a5c20bd57cf1eb1ad2e3c18144b630c732c69a8ec186e4",
+    "after": "423afd925580d973825b1cc29f0749faf0b312c3d6fcd22362e52ec16606a2f2"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/mxfp4.py",
+    "before": "3b05b33423152fd196561e8fb4c90f3b9de348167f94b006d7101c5edcb412a9",
+    "after": "5970d09c6367c2fd5ebeca8c79a29743080117727afdb556d0a2f7edc12be10e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/fp8_utils.py",
+    "before": "cbfa3375b70d665bee6ad5ebcfcfd2052648b090ff40aadef7e8be32a87481a6",
+    "after": "d11934be7fae442c6df77023d5827ed3d3d3a49d9701064c3224b4edaa8be68b"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_bf12.py",
+    "before": null,
+    "after": "9f1d70e60524f347dced1cb4ca02e17139104cadcd30b319a61b264c8646471e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_cubit.py",
+    "before": null,
+    "after": "99e72ee78ff66ffda9f192b8fcd871852976210710aefffe98844e24c4a96d43"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_delta.py",
+    "before": null,
+    "after": "e411a324ab172219d7a17af2cf39327a3497c0fca7121ba945c6124b7a93275e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_exl3.py",
+    "before": null,
+    "after": "fd8acb83edbbe617a7b1ff2033685c5bcb369a6881fb393396a8f7e08e076016"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_gate.py",
+    "before": null,
+    "after": "9c49a8bd2c19df0650db908d6d512c6a6708110aa7c6f0c7686d9c63b59555bd"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_looka.py",
+    "before": null,
+    "after": "baf0d66c29a8f821e0184c313c27ecafa35b6b430c61a8bdfb773b2c9e7d4794"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_planes.py",
+    "before": null,
+    "after": "dcd9884943bf221956765a74737314c555d672ba94f3cec753f5f34f660f239e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_planes_cache.py",
+    "before": null,
+    "after": "c78e4623f6438603358bf6c260a09690bfc3a453c77b1e91796826afa5894947"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_store.py",
+    "before": null,
+    "after": "07b4b8cc40ddd5979c7a6e18f140a0e70badeaea9c59f42e52866d3fc3030a32"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moe_w2_xcap.py",
+    "before": null,
+    "after": "f5a98b30bef004aa98d9aafd949f19eec2edc8252417b921fd98269c8a06c5eb"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/moet_win32.py",
+    "before": null,
+    "after": "b3810bb8ec80af85d9888c7164e7fde258152f3981797bc84f734dba7e999942"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/quantization/utils/prefill_timers.py",
+    "before": null,
+    "after": "f7c7dc931c203bc40c30e9e6ee81db437da76f47ed685f2530a1d9e18945aad8"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/layers/sparse_attn_indexer.py",
+    "before": "4545add8d9bdd40d8acf4c84af5fcdd3c452b40178f00ee5ade09f008179c3de",
+    "after": "76fb26fc23c1294c4442a401a6b734235cac87a1821ec11b7f3a86b1cae246ae"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/models/deepseek_mtp.py",
+    "before": "b6fa257d6693b6f3e5da6b4777148ab465ccd24ef56df21f2cd55947e036e021",
+    "after": "8edb8067ef1a2b9a12c6bcf6bb0d0e5e26e09d758459cdf5042a3e8a0f410354"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/models/qwen3_dflash.py",
+    "before": "1feef7fa43f53fa6d3495c410037115d21fd1f6a43774971f4c32030bab5c60d",
+    "after": "4d70fe506feee5a8da0dac8de17d6b148319eb1bc0cb9bf6703b72bc129095fe"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/models/qwen3_dspark.py",
+    "before": null,
+    "after": "c33f371c44a53becff19a5e4600dc80f5a98f028e71734c49746190d7673ac51"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/models/registry.py",
+    "before": "8f76ed97987ebb7c2e0b07f9fb67247a86d7e056a7a961d04a84ad465ef9fa45",
+    "after": "1eaedbbeb171fd7cd9839055e8840e656f580b45e7480a40b1c2303e44530ccd"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/model_executor/warmup/kernel_warmup.py",
+    "before": "64378c1b0dd0dbf032f5d816bca93945177af0b84acee575b69c941179e8db45",
+    "after": "60a5891256555feebec0d0b5179860da8b908606cd60735e82a88dbe0783a7f0"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/models/deepseek_v4/__init__.py",
+    "before": "343f2ccdb961e7610f8fb1aa795765e2cee6a527856df098fbbd14c69f1a3bbc",
+    "after": "220e496774500b79c44adef3c14adaa86f0273e4395dbab5574c76e501ac1f6c"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/models/deepseek_v4/nvidia/dspark.py",
+    "before": null,
+    "after": "901813e71aae8072d9bbbb994d1449a7e9db0241e8de0b1e74fe382b095c48c4"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/models/deepseek_v4/nvidia/model.py",
+    "before": "7f9fbbe208a27f97519c08638cd6a5a372e9369e35b1e1db43861485d6909e7b",
+    "after": "ecceb7c202636d57a7944de3b516b915076f9596b6e0ed91ea033a778bb3a7e0"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/models/deepseek_v4/nvidia/mtp.py",
+    "before": "79b12f8ff42d0b30f1917dabc9cd4a0a173d234db16689f3af93def382b5873b",
+    "after": "9aff2e1ee06f69eec355d0f44687cbcc736140934ab192976bde80ad43c0e079"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/models/deepseek_v4/nvidia/ops/o_proj.py",
+    "before": "acecf604fd2ea0895f5bff7569849a7411496291e4f0fb2f07bc003228508347",
+    "after": "c00c8ca42c295fef57cc9e44a7a7e47db2b1166d3a74649ad3d43ccf0ee0ff9e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/models/deepseek_v4/quant_config.py",
+    "before": "02b504e355661a01f9ea1b60dda5db2c4203ae3ba4c7e65be66a78680ea058b9",
+    "after": "27d11c11bf12ec5135e8aa4db57d69b30a1f96657a161c74f6db6a48d42c26f6"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/tokenizers/deepseek_v4.py",
+    "before": "f1ebaaa58fc7f453ebb38c07234591abe35780641822f872558c964cf702fcf3",
+    "after": "72308d9a7c155eef4ba7fa85edd7101e8f3f452bcef2175920388536956b90ce"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/tokenizers/deepseek_v4_encoding.py",
+    "before": "582f735bf75ad5fbe2b4a8801d8280a65ff0e41175874249bd62433e78c487ff",
+    "after": "ddee345d6cb9291d0b263e132453d3994a9c98278db3acb35c2eb8010a0eb8b5"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/transformers_utils/configs/speculators/algos.py",
+    "before": "a5e60fd304604de14a6494ea6819789239bf0f019d869e9d8d6dee09aa89604e",
+    "after": "a601fcb33fe271aa26d2a6fe8282e3f33bef355f94a90f9a34841a5d806e3c86"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/utils/flashinfer.py",
+    "before": "ff21f1425d33b0b085d83a7cb92e6d82a796c78958af2b6a4a07a5fdc6a5c36d",
+    "after": "5b049d559a59ccb20ecf4bd3c739f8a640ea7e4190020c45a1981bc05c7a908e"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/flashinfer.py",
+    "before": "264dc6dda2d621f6c788e22f66521c5dc3ceadbfc1aaf68accdc7be1e7849838",
+    "after": "06e76e4c716088b7bd056734b4a378feecc35a77b289149af18951724b528892"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/cubit_sparse_mla.py",
+    "before": null,
+    "after": "c5166e2203f779c3c76b447267d3ee7974dbb5e9aee57e243ab8908c02771a3c"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py",
+    "before": "49192d8967dc3e16ecc30d50625992cc3e8e374da938e2d58f711ea3531dbe19",
+    "after": "3ca203fab63c62d846b4b40e3948714a2d8e01af063d71ced23217f454227dd6"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm120.py",
+    "before": "6cd7a8b2312f1462f594169f7126a2e628654d86854a60b6990dbc8407747b09",
+    "after": "865ffa54a5bbbed3609d4d0a52e7e69e7d23458d90ff9835750c889cb86d6a98"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/indexer.py",
+    "before": "63df117af9959e7beb515e47948d09c432d4b7087ea4dc0be90d4cfe5cbe20d7",
+    "after": "a780a85043d878be959e36e3557e96d21568cd8d07ccf0c2416513af2ab908b0"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/nvfp4_ds_mla_cache.py",
+    "before": null,
+    "after": "a83623f8e1a8f9d11bb88ea0bb5f462cd4d4490a23070c44fbe346c5712e366b"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/sparse_mla_env.py",
+    "before": null,
+    "after": "848a1bb47ff44b2b20eddc49a49d9af548825748b8369b7551f28eb40e84d856"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/sparse_swa.py",
+    "before": "118f6cb25e1282f02042aa84a6f88ed3ed38266b364967f4e6981b8f90938f80",
+    "after": "05cfd5b1da6a186df4a90f3f6bb76e39d5cbac583874c94c81c6ed4ce259b37f"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/backends/mla/sparse_utils.py",
+    "before": "3627a9ea84cdffcfc2caba93bcefc93c1c8dfbb711a1e63b4af9d87a4498ba65",
+    "after": "05dfadc6f8ccee9177851abd0837bb272f77fd4b688f143bf17d37ac7ec359f6"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/ops/dcp_sparse_topk.py",
+    "before": null,
+    "after": "3edc7ff75c77aacfaf690eabe1e5c9f9f0038921239ca2eb94c1e1e6ea8f8d65"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/ops/merge_attn_states.py",
+    "before": "0f46f45936078211780cc8cd079e350bdc13e693c887fa9f968af25acdb94368",
+    "after": "26462cd8c563d3838f6c106a05a8c7cb52855bef2cda4abffdb90660b764bbb6"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/attention/ops/triton_decode_attention.py",
+    "before": "16b0e2f309cf65557d7969af3ac64584580d0e969dd2929196c5f053055e5e4d",
+    "after": "f6e3c19a3dfdcbd083a3d456ae3f8ed0943aabc5f95224ac1ece80ea75472b76"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/core/sched/scheduler.py",
+    "before": "badbac2509c78825ad22426bcac9d0f6418209e0a3db13b7ae752269efad07ba",
+    "after": "1156a914efebf2db264afc36eab853093ab5958829e34f50bcf88099ee52a4b1"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/engine/core.py",
+    "before": "868cbdde4306466dc008ad50bce6b469111f044385929ac39839a33a6ba4cd0e",
+    "after": "193e6cb62246e344e46b87bf838e7159acb48cd056bd0c03b9ba385f830fd196"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/kv_cache_interface.py",
+    "before": "acd6b7dca631048e62a5db3e09bd7902566930262fa3453dfcfccf52dce037bc",
+    "after": "cfeac55348b283d5e83625c018dca95de7a060e02f6e9b9d45bd6f58a72a594f"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/outputs.py",
+    "before": "1e87bf44162452c1908d3a5003685937dbdc56f5634e35e11ed7b6a5322a1c15",
+    "after": "a381973dbb92e4c27c4d365739e8ebc3182f528ca54310bcdac5d2caad53bea3"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/spec_decode/dynamic/utils.py",
+    "before": "7179869a6d8e97634efe8bd3a9b07608c6393cfc50acdbc4cf11594872c087c1",
+    "after": "73115de1c05ae5aec09f092c5c9bc19a9df1159c4e85de332e742cf6bc714857"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py",
+    "before": "b7aec4f5c63ccb805e4df503d9ca62bb4983231989bd9c757ec66249f0873877",
+    "after": "32b35ff8e40944e4bfc24bd9a6da8797d4a5eb0ff394ce22d02da4b7d7dac66c"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/input_batch.py",
+    "before": "376297af2d7f9d637f4339db052e1928a0720ea8ca490d3f2a40cbc2ea2e98fa",
+    "after": "bbd64a76e4ebf2addcb71011e5b97ea9c36309210051f1925ccf1cecc4471bf5"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/model_runner.py",
+    "before": "993aa245a713da7a79aeea472dece1837ede595feafd4b4aee8175c35f2d37d9",
+    "after": "f9ab3976ff47755cc5423fc182cc5285ebfc6e0970187585abde308b98145ba9"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/sample/gumbel.py",
+    "before": "4ab6eaf760192aaef9b74093c461c6e9821180ad7cfeb3c3662daddc0f38f37f",
+    "after": "f1a109f708657e8355b0e44062f571a1996982734af5899694ea25f013dac2c1"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/__init__.py",
+    "before": "9e77260a3534d6d7e42c9f351e6af1b531ec2c2f571120cb22d098aefd29b0a4",
+    "after": "f2ce66d099094e84d862886f90d0193ec90bb98fdcf8629f6d59f970ace43a06"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py",
+    "before": "1233ab21714aa166c4040e6cce3c93689fd60a310c39eb7ae7adc71eb222d7b6",
+    "after": "3e4c2f5bbef0c95ac15586a44d5fc69ebe678ac7a629bc1a69b201844c7b1612"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/dspark/__init__.py",
+    "before": null,
+    "after": "ca55f8d9e10c82ae8c7a6c112bb845745b675ac5276ef3bb4b2f44f0ec2622ca"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/dspark/scheduler.py",
+    "before": null,
+    "after": "8a5dbf6aa52eeabd420bcdac9da17ab928b7bd115ab2c24d7488867890ccdac8"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py",
+    "before": null,
+    "after": "250dec0481580f566de5fab0242d946d469494a26992e449fc2dec50948c63a0"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/dspark/utils.py",
+    "before": null,
+    "after": "37e69b999077421ed43ec794795e226ec4e6b2f671d7bb12220d6908ea05444b"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/eagle/eagle3_utils.py",
+    "before": "33e1cbbb795ea182466b9af592f3fe470ef66d4353f422da2725195cb57e4dc2",
+    "after": "59369add3fcbc9cc4fb8f833a93f783dfc5bbfaa84b552bb0e87ab2ec311bec9"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+    "before": "a1c1bee23d6462b4df6c1461ed4e3512354b7298d01259e8dcdfa867bcecd919",
+    "after": "b98f416d5eeaf7ba55c449ccee12c30dbefcf7afe6b0a175ed59b8dcf78de248"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/spec_decode/utils.py",
+    "before": "bc980069ee3c23679566a0837e44017d894eefcd11808c39d3f77f069d1bd88d",
+    "after": "c61a83e00bc941df1640bdaad2255be0a1e216cfa214f15b4579f5f1a2c70816"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu/warmup.py",
+    "before": "3de5e9f17f22e58ebc3028c6f3f3f5b6465c4f335df09fae8cf814f1c0501930",
+    "after": "8f8d0a4ef8289d019282a318b2cf9fd3f34e2abe3476e717777011d9754acfe8"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu_model_runner.py",
+    "before": "0123b249c3061a06f5dc65194fdf3a2f4feab17ef776053b714a57e54d1b1d3a",
+    "after": "5acf69847e1a45f23b62070e8253c92d79abc99e088a8d3383a4922349c30d06"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu_ubatch_wrapper.py",
+    "before": "7cca7e6bd7b3edb1b8d2e938f8e1a9962dbe89034f37cd8d4d54690b078bfb17",
+    "after": "abaad75d4a8b2713cf5164efc1dde1121e97a91c305e4605f47e178f78158bdf"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/v1/worker/gpu_worker.py",
+    "before": "8c719206eb660b7b9fb4bb30db2ac3f209f174ba627a0770087347c7d21eac09",
+    "after": "7647dc6105e98e92f708ff079cd264b16653c749c435745be518540bf3810fd4"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/vllm_flash_attn/cute/__init__.py",
+    "before": "1d50fa427e2e835effbd2d49a73ed7a78078e88c9ecf2c70555870733009fe48",
+    "after": "1388efe2321d207711c5ae33af07d8ab029108c1a9c99b5d3565df7fce8a512d"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/vllm_flash_attn/cute/cache_utils.py",
+    "before": "103fde811d73985c7c458d02f1aa8f831b59117ffd43493ff814b1784c7ead18",
+    "after": "5d86eac099c355e5492e55988de0d568381b604b26c5f8123077a1c0beb98e3f"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/vllm/vllm_flash_attn/cute/utils.py",
+    "before": "f736da03dfaae2a8c042ecc81e1219b4fe03d2cc3f58c650ba14de428d3eeec6",
+    "after": "dd2d8589d4f57f35efcbab356e3872ed075fea42d00d4e4a2eb542815eeea613"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/deep_gemm/include/deep_gemm/common/compile.cuh",
+    "before": "123b804a5f7fdfddbe792dddde46dd386cd88a96840083522cc17263d8ce43fb",
+    "after": "b80b71dc854971618b724ef6f28248748fb74a6cfc4c2be7d9ba471e68a4caaf"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/deep_gemm/include/deep_gemm/common/sm120_utils.cuh",
+    "before": "d42459e5f123c9cc5df6de6ce619a6f85d13a15d42d25375f9571346e7b83955",
+    "after": "2d8606cc00954c40259ae18bfca69cc005c78d1123f285862768e886099b5795"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/deep_gemm/include/deep_gemm/impls/sm120_bf16_gemm.cuh",
+    "before": "857904cac4402b84a0f4ddb9bc84a4eb58254326d0cb120fbfde33ee0ab997e6",
+    "after": "e9d495174ead0cd745d1ae9d06332d93813ad45009e6cde928c0345688019d1d"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/deep_gemm/include/deep_gemm/impls/sm120_fp8_fp4_gemm_1d1d.cuh",
+    "before": "803ed72273a24dfba093b72d8c377a40ff8311c31c4755b458a4ff44dc31012c",
+    "after": "15df1c270309e1f5a1eea9600d6754c9b23ef66ee5d1ae4429d9179d5b3c2489"
+  },
+  {
+    "path": "python-nuget/tools/Lib/site-packages/deep_gemm/include/deep_gemm/impls/sm120_split_k_reduce.cuh",
+    "before": "07c3d321ca768c3e1e886a6b2f1148380a4799d1cf82cb134665e91732255328",
+    "after": "1ff8be9430070140ad0fde137b1013199313fc8d4cc97d787c0faf7a8dc38d10"
+  },
+  {
+    "path": "quack-deps/quack/__init__.py",
+    "before": "859eb6db91b5b8768afc71e7832c4d65d923c09e7f6056633446fac0d99ebceb",
+    "after": "c824fb7b13e33beb74d7fc29329a0106301686d443a041191b046fc9a18c7291"
+  }
+]

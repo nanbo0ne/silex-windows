@@ -1,0 +1,62 @@
+{
+  "scope": "stable",
+  "status": "passed",
+  "boot_seconds": 240.33,
+  "window": 208192,
+  "config": {
+    "context": 208192,
+    "gpu_fraction": 0.905,
+    "kv_mib": 1056,
+    "kv_dtype": "fp8",
+    "batch_tokens": 512,
+    "mtp": 2,
+    "expert_monitor": true,
+    "auto_tune": false
+  },
+  "results": {
+    "4096+256": {
+      "usage": {
+        "prompt_tokens": 4096,
+        "total_tokens": 4352,
+        "completion_tokens": 256
+      },
+      "finish_reason": "length",
+      "ttft_s": 7.187,
+      "elapsed_s": 9.046,
+      "decode_tok_s": 137.71
+    },
+    "chat-max-2048": {
+      "usage": {
+        "prompt_tokens": 121,
+        "total_tokens": 2169,
+        "completion_tokens": 2048
+      },
+      "finish_reason": "length",
+      "ttft_s": 21.813,
+      "elapsed_s": 29.735,
+      "decode_tok_s": 258.52
+    },
+    "chat-max-default": {
+      "usage": {
+        "prompt_tokens": 121,
+        "total_tokens": 8313,
+        "completion_tokens": 8192
+      },
+      "finish_reason": "length",
+      "ttft_s": 14.031,
+      "elapsed_s": 88.203,
+      "decode_tok_s": 110.45
+    },
+    "200000+256": {
+      "usage": {
+        "prompt_tokens": 200000,
+        "total_tokens": 200256,
+        "completion_tokens": 256
+      },
+      "finish_reason": "length",
+      "ttft_s": 89.687,
+      "elapsed_s": 91.484,
+      "decode_tok_s": 142.46
+    }
+  }
+}

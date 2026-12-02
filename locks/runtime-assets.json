@@ -1,0 +1,98 @@
+[
+  {
+    "name": "python.3.12.10.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/python/3.12.10/python.3.12.10.nupkg",
+    "sha256": "0eb85c2dfccccf1b17352de4c397f69194035b7d37149eacc16f1147d93de3b8",
+    "bytes": 14515433,
+    "kind": "zip",
+    "target": "python-nuget"
+  },
+  {
+    "name": "vllm-0.24.0+cu132-cp312-cp312-win_amd64.whl",
+    "url": "https://github.com/SystemPanic/vllm-windows/releases/download/v0.24.0/vllm-0.24.0%2Bcu132-cp312-cp312-win_amd64.whl",
+    "sha256": "f3191b71fb1516ab2d623a23f5212cb6a0bf62a28537db1fe9cc98fe9a485ddc",
+    "bytes": 216144132,
+    "kind": "wheel",
+    "target": null
+  },
+  {
+    "name": "deep_gemm-2.5.0+local-cp312-cp312-win_amd64.whl",
+    "url": "https://github.com/SystemPanic/DeepGEMM-windows/releases/download/nv_dev_a6b593d/deep_gemm-2.5.0%2Blocal-cp312-cp312-win_amd64.whl",
+    "sha256": "262472afc24eee8708682556e4c07f82587005a9dc8c9a2861b8322259acbdfc",
+    "bytes": 4222122,
+    "kind": "wheel",
+    "target": null
+  },
+  {
+    "name": "flashinfer_python-0.6.18.post1-py3-none-any.whl",
+    "url": "https://github.com/SystemPanic/flashinfer-windows/releases/download/0.6.18.post1/flashinfer_python-0.6.18.post1-py3-none-any.whl",
+    "sha256": "d8984652d60f934f22b284a0511523bf7990525bfe30ff4b5e59e5d737a49e00",
+    "bytes": 17305273,
+    "kind": "wheel",
+    "target": null
+  },
+  {
+    "name": "torch-2.11.0+cu130-cp312-cp312-win_amd64.whl",
+    "url": "https://download.pytorch.org/whl/cu130/torch-2.11.0%2Bcu130-cp312-cp312-win_amd64.whl",
+    "sha256": "ef8beae16d781c3244ef28dc7bee6d8871c26bbde65d5bf66e902cb61972c4ab",
+    "bytes": 1915224818,
+    "kind": "wheel",
+    "target": null
+  },
+  {
+    "name": "moet-source.zip",
+    "url": "https://codeload.github.com/kacper-daftcode/vLLM-Moet/zip/f5c8453c6bc46c538ac6b6b1d0616d64c9a4af6a",
+    "sha256": "9b6602788392f50c4cf3553aef26cb2eba7c9c5cbdda8fd1d484e11463285e3d",
+    "bytes": 5116941,
+    "kind": "kernels",
+    "target": "sources"
+  },
+  {
+    "name": "cuda_nvcc-windows-x86_64-13.2.78-archive.zip",
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvcc/windows-x86_64/cuda_nvcc-windows-x86_64-13.2.78-archive.zip",
+    "sha256": "da33f46a1a907a12abd0c192bbe907057b1e2269fdccfc778101fb02161e1c59",
+    "bytes": 31257705,
+    "kind": "cuda",
+    "target": "cuda_nvcc"
+  },
+  {
+    "name": "cuda_crt-windows-x86_64-13.2.78-archive.zip",
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_crt/windows-x86_64/cuda_crt-windows-x86_64-13.2.78-archive.zip",
+    "sha256": "0e19f9d23451d77e32794d53bb110a4eecb26d9542391dbb3f997a688c9ddecc",
+    "bytes": 139371,
+    "kind": "cuda",
+    "target": "cuda_crt"
+  },
+  {
+    "name": "cuda_cccl-windows-x86_64-13.2.75-archive.zip",
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cccl/windows-x86_64/cuda_cccl-windows-x86_64-13.2.75-archive.zip",
+    "sha256": "4c799e2c502ccc9a712d90baa102d9a2f6c50d6303f9e07a227ef4756c4d0a6a",
+    "bytes": 3519616,
+    "kind": "cuda",
+    "target": "cuda_cccl"
+  },
+  {
+    "name": "cuda_cudart-windows-x86_64-13.2.75-archive.zip",
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/windows-x86_64/cuda_cudart-windows-x86_64-13.2.75-archive.zip",
+    "sha256": "8c7f187543545cefdbf55f66ecb8c990e159e38a78694fda50e251fcb2f4fe5f",
+    "bytes": 3094062,
+    "kind": "cuda",
+    "target": "cuda_cudart"
+  },
+  {
+    "name": "cuda_nvrtc-windows-x86_64-13.2.78-archive.zip",
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvrtc/windows-x86_64/cuda_nvrtc-windows-x86_64-13.2.78-archive.zip",
+    "sha256": "579df19af628f849188b3198c185c4ada658e1681275a7895b208b2782eed33a",
+    "bytes": 288196255,
+    "kind": "cuda",
+    "target": "cuda_nvrtc"
+  },
+  {
+    "name": "libnvvm-windows-x86_64-13.2.78-archive.zip",
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/libnvvm/windows-x86_64/libnvvm-windows-x86_64-13.2.78-archive.zip",
+    "sha256": "2cbd83a3d8bd594cb53cb1b7d0e129b0931f21915aa61c71c7491374b23e9b62",
+    "bytes": 55236155,
+    "kind": "cuda",
+    "target": "libnvvm"
+  }
+]

@@ -1,0 +1,2 @@
+# Preserve the byte-for-byte runtime overlays used by the integrity checks.
+/engine-overlay/** -text whitespace=cr-at-eol
