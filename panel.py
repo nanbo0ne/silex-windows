@@ -63,7 +63,6 @@ def proxy_payload(body, defaults, chat):
             "thinking": effort != "none", "enable_thinking": effort != "none",
         })
     if body.get("max_tokens") is None and body.get("max_completion_tokens") is None:
-        # An explicit null avoids the upstream text-completion default of 16.
         new["max_completion_tokens" if chat else "max_tokens"] = limit
     return new
 
@@ -330,20 +329,28 @@ async def relay(controller, request, endpoint):
                 return resource_pressure()
             if outgoing.get("stream") and outgoing.get("stream_options") is None:
                 outgoing["stream_options"] = {"include_usage": True}
-            if controller.verified_window:
-                output = outgoing.get("max_completion_tokens")
+            window = controller.verified_window
+            chat = endpoint.startswith("chat/")
+            output = outgoing.get("max_completion_tokens" if chat else "max_tokens")
+            if chat and output is None:
+                output = outgoing.get("max_tokens")
+            if not chat and output is None and window is None:
+                # The vLLM text endpoint converts a null max_tokens to 16.
+                window = engine.model["max_model_len"]
+            if window:
+                count = await autotune.count_prompt(controller.client, backend, outgoing, chat)
+                truncate = outgoing.get("truncate_prompt_tokens")
+                if type(truncate) is int and (truncate == -1 or truncate > 0):
+                    count = min(count, window if truncate == -1 else truncate)
                 if output is None:
-                    output = outgoing.get("max_tokens")
-                count = await autotune.count_prompt(controller.client, backend, outgoing, endpoint.startswith("chat/"))
-                if output is None:
-                    output = controller.verified_window - count
+                    output = window - count
                     if output <= 0:
-                        raise ValueError(f"输入 {count:,} token 已用尽验证窗口 {controller.verified_window:,}")
-                    outgoing["max_completion_tokens" if endpoint.startswith("chat/") else "max_tokens"] = output
+                        raise ValueError(f"输入 {count:,} token 已用尽窗口 {window:,}")
+                    outgoing["max_completion_tokens" if chat else "max_tokens"] = output
                 if type(output) is not int or output < 1:
                     raise ValueError("输出 token 上限必须是正整数")
-                if count + output > controller.verified_window:
-                    raise ValueError(f"输入 {count:,} ＋输出 {output:,} 超过已验证窗口 {controller.verified_window:,} token")
+                if count + output > window:
+                    raise ValueError(f"输入 {count:,} ＋输出 {output:,} 超过窗口 {window:,} token")
                 if controller.vram_pressure:
                     return resource_pressure()
         if not controller.available or controller.engine is not engine:

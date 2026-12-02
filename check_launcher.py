@@ -88,10 +88,11 @@ async def test_paths(path):
             "model": model_id, "messages": [],
         })).is_success
         assert issued[-1]["max_completion_tokens"] is None
-        assert (await external.post("/v1/completions", json={
-            "model": "fixture", "prompt": "fixture",
-        })).is_success
-        assert issued[-1]["max_tokens"] is None
+        with patch.object(autotune, "count_prompt", new=AsyncMock(return_value=23)):
+            assert (await external.post("/v1/completions", json={
+                "model": "fixture", "prompt": "fixture",
+            })).is_success
+            assert issued[-1]["max_tokens"] == 9977
         assert (await external.post("/v1/completions", headers={"Origin": "https://example.test"},
                                     json=request)).status_code == 403
         with patch.object(panel, "reserve_port", side_effect=OSError("port in use")):
